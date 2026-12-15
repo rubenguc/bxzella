@@ -2,6 +2,7 @@ import type { Trade } from "#/features/trades/schema";
 import { m } from "#/paraglide/messages";
 import { formatAmount } from "#/lib/format-amount";
 import { Profit } from "#/components/Profit";
+import { PositionRoi } from "#/features/trades/components/position-roi";
 import { Info } from "lucide-react";
 import {
   Popover,
@@ -56,7 +57,10 @@ export function TradeInfo({ trade }: { trade: Trade }) {
           <span className="text-sm text-muted-foreground">
             {m["trade_info.position_pnl"]()}
           </span>
-          <Profit netProfit={trade.netProfit} />
+          <span className="flex items-baseline gap-1.5">
+            <Profit netProfit={trade.netProfit} />
+            <PositionRoi trade={trade} />
+          </span>
         </div>
       </div>
 
