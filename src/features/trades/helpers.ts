@@ -24,6 +24,28 @@ export function checkLongPosition(positionSide: string): boolean {
   return positionSide?.toLowerCase() === 'long'
 }
 
+/**
+ * ROI of a trade as a percentage of the capital it committed
+ * (entry notional / leverage, i.e. the "approx entry amount").
+ * @returns the percentage, or null when the committed margin is unknown
+ * so callers can skip rendering it.
+ */
+export function calculateRoiPercentage(trade: {
+  avgPrice: string
+  positionAmt: string
+  leverage: number
+  netProfit: string
+}): number | null {
+  const entryNotional =
+    Number(trade.avgPrice) * Math.abs(Number(trade.positionAmt))
+  const margin = entryNotional / trade.leverage
+
+  if (!Number.isFinite(margin) || margin <= 0) return null
+
+  const roi = (Number(trade.netProfit) / margin) * 100
+  return Number.isFinite(roi) ? roi : null
+}
+
 export function transformSymbol(symbol: string): string {
   if (symbol.includes('2USD')) {
     return symbol

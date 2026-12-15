@@ -26,6 +26,7 @@ import {
 import type { TradeItem } from "#/features/trades/types";
 import { transformSymbol } from "#/features/trades/helpers";
 import { PositionSide } from "#/features/trades/components/position-side";
+import { PositionRoi } from "#/features/trades/components/position-roi";
 import { fetchTrades } from "#/features/trades/service";
 import type { Coin } from "#/features/exchange-providers/types";
 
@@ -126,7 +127,12 @@ export function TradesTable({ accountId, coin, accountName, initialSymbol }: Pro
       {
         header: m["trade_info.position_pnl"](),
         accessorKey: "netProfit",
-        cell: ({ row }) => <Profit netProfit={row.original.netProfit} />,
+        cell: ({ row }) => (
+          <span className="inline-flex items-baseline justify-center gap-1.5">
+            <Profit netProfit={row.original.netProfit} />
+            <PositionRoi trade={row.original} />
+          </span>
+        ),
         meta: { className: "text-center" },
       },
       {
